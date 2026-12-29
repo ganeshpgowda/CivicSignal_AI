@@ -1,0 +1,31 @@
+# Core API
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-multipart>=0.0.12
+
+# P1 Database Foundation & Security (SQLite default, PostgreSQL ready)
+sqlalchemy>=2.0.35
+alembic>=1.14.0
+bcrypt>=4.2.0
+pyjwt>=2.9.0
+python-dotenv>=1.0.1
+
+# Existing Local Image Processing Core
+numpy>=2.0.0
+pillow>=10.4.0
+
+# Optional PostgreSQL / PostGIS Production Drivers
+# psycopg[binary]>=3.2.0
+# geoalchemy2>=0.15.0
+
+# Optional Local AI Enhancements (P2+)
+# opencv-python-headless>=4.10.0
+# pandas>=2.2.0
+# scikit-learn>=1.5.0
+# imagehash>=4.3.1
+# spacy>=3.7.0
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.0
