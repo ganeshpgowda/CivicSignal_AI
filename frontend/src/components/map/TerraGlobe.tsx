@@ -97,8 +97,8 @@ const TERRA_PRESETS: TerraPreset[] = [
     label: 'Hassan',
     subtitle: 'District & City',
     center: [76.1004, 13.0068],
-    zoom: 11.8,
-    pitch: 42,
+    zoom: 14.5,
+    pitch: 58,
     bearing: -10,
   },
   {
@@ -106,8 +106,8 @@ const TERRA_PRESETS: TerraPreset[] = [
     label: 'Bengaluru',
     subtitle: 'Metropolitan',
     center: [77.5946, 12.9716],
-    zoom: 11.8,
-    pitch: 45,
+    zoom: 14.5,
+    pitch: 60,
     bearing: 12,
   },
 ]
@@ -487,14 +487,14 @@ export function TerraGlobe({
       if (openStreetView && isAdmin) {
         setStreetViewTarget({ label: shortLabel, lat, lng })
       }
-      const targetZoom = openStreetView && isAdmin ? 15.2 : 12.2
+      const targetZoom = openStreetView && isAdmin ? 17.8 : 15.8
       if (prefersReducedMotion) {
-        map.jumpTo({ center: [lng, lat], zoom: targetZoom, pitch: 48, bearing: 0 })
+        map.jumpTo({ center: [lng, lat], zoom: targetZoom, pitch: 62, bearing: 0 })
       } else {
         map.flyTo({
           center: [lng, lat],
           zoom: targetZoom,
-          pitch: 48,
+          pitch: 62,
           bearing: 0,
           speed: 0.95,
           curve: 1.4,
@@ -596,7 +596,8 @@ export function TerraGlobe({
         pitch: 0,
         bearing: 0,
         minZoom: 1,
-        maxZoom: 18,
+        maxZoom: 20,
+        maxPitch: 75,
         attributionControl: false,
       })
     } catch (err) {
@@ -766,13 +767,14 @@ export function TerraGlobe({
         if (prefersReducedMotion) {
           map.jumpTo({
             center: [report.longitude, report.latitude],
-            zoom: Math.max(map.getZoom(), 14),
+            zoom: Math.max(map.getZoom(), 17.2),
+            pitch: 62,
           })
         } else {
           map.flyTo({
             center: [report.longitude, report.latitude],
-            zoom: Math.max(map.getZoom(), 14),
-            pitch: 42,
+            zoom: Math.max(map.getZoom(), 17.2),
+            pitch: 62,
             speed: 1.0,
             curve: 1.35,
             essential: true,
@@ -808,12 +810,12 @@ export function TerraGlobe({
       setAutoRotate(false)
       setActiveReportId(id)
       if (prefersReducedMotion) {
-        map.jumpTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 14) })
+        map.jumpTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 17.2), pitch: 62 })
       } else {
         map.flyTo({
           center: [lng, lat],
-          zoom: Math.max(map.getZoom(), 14),
-          pitch: 42,
+          zoom: Math.max(map.getZoom(), 17.2),
+          pitch: 62,
           speed: 1.0,
           curve: 1.35,
           essential: true,
@@ -921,12 +923,12 @@ export function TerraGlobe({
         const map = mapRef.current
         if (map) {
           if (prefersReducedMotion) {
-            map.jumpTo({ center: [lng, lat], zoom: 14 })
+            map.jumpTo({ center: [lng, lat], zoom: 17.2, pitch: 60 })
           } else {
             map.flyTo({
               center: [lng, lat],
-              zoom: 14,
-              pitch: 42,
+              zoom: 17.2,
+              pitch: 60,
               speed: 1.1,
               curve: 1.4,
               essential: true,
@@ -945,7 +947,7 @@ export function TerraGlobe({
   const handleZoomIn = () => {
     const map = mapRef.current
     if (!map) return
-    map.zoomTo(Math.min(18, map.getZoom() + 1.15), {
+    map.zoomTo(Math.min(20, map.getZoom() + 1.25), {
       duration: prefersReducedMotion ? 0 : 320,
     })
   }
