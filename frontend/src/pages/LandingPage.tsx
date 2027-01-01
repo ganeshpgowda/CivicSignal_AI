@@ -9,10 +9,18 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PublicNav } from '../components/layout/PublicNav'
 import { Button } from '../components/ui/Button'
+import {
+  HarmonicWaveCanvas,
+  type WaveMotion,
+  type WaveTone,
+} from '../components/ui/HarmonicWaveCanvas'
 import { useReports } from '../context/ReportsContext'
+import { useTheme } from '../context/ThemeContext'
+import { cn } from '../utils/cn'
 
 const CAPABILITIES = [
   {
@@ -51,9 +59,20 @@ const ENGINE_STEPS = [
 
 export function LandingPage() {
   const { reports, clusters } = useReports()
+  const { theme, setTheme } = useTheme()
+  const [waveToneOverride, setWaveToneOverride] = useState<WaveTone | null>(null)
+  const [waveMotion, setWaveMotion] = useState<WaveMotion>('calm')
+  const waveTone: WaveTone = waveToneOverride ?? (theme === 'dark' ? 'dark' : 'light')
+
   const resolvedCount = reports.filter((r) => r.status === 'resolved').length
   const criticalCount = reports.filter((r) => r.assessment.level === 'critical').length
   const topReports = [...reports].sort((a, b) => b.assessment.score - a.assessment.score).slice(0, 3)
+
+  const handleToneSelect = (next: WaveTone) => {
+    setWaveToneOverride(next)
+    if (next === 'dark') setTheme('dark')
+    else if (next === 'light') setTheme('light')
+  }
 
   return (
     <div className="bg-subtle-grid relative min-h-screen overflow-x-clip text-slate-900">
@@ -72,9 +91,15 @@ export function LandingPage() {
 
       <PublicNav />
 
-      {/* Flagship Split Hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      {/* Flagship Split Hero with 44-Filament Harmonic Wave Background */}
+      <section className="relative overflow-hidden">
+        {/* Live 60fps Harmonic Ribbon Canvas */}
+        <div className="pointer-events-none absolute inset-0 -z-0 opacity-90">
+          <HarmonicWaveCanvas tone={waveTone} motion={waveMotion} filaments={44} />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="liquid-glass-tint inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold text-indigo-700">
               <Sparkles className="h-3.5 w-3.5" />
@@ -201,6 +226,48 @@ export function LandingPage() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Architectural Harmonic Telemetry & Control Bar */}
+        <div className="relative z-10 mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-slate-500 uppercase">
+            44 Harmonic Filaments &nbsp;&middot;&nbsp; Twist: Sculpted &nbsp;&middot;&nbsp; BLR &middot; 12.97&deg; N
+          </p>
+
+          <div className="liquid-glass inline-flex flex-wrap items-center gap-1 rounded-full p-1 text-[11px] font-medium">
+            {(['light', 'dark', 'slate'] as WaveTone[]).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => handleToneSelect(t)}
+                className={cn(
+                  'cursor-pointer rounded-full px-3 py-1 capitalize transition-colors',
+                  waveTone === t
+                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900'
+                )}
+              >
+                {t}
+              </button>
+            ))}
+            <span className="mx-1 h-4 w-px bg-slate-300/60" />
+            {(['calm', 'dynamic', 'pause'] as WaveMotion[]).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setWaveMotion(m)}
+                className={cn(
+                  'cursor-pointer rounded-full px-3 py-1 capitalize transition-colors',
+                  waveMotion === m
+                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900'
+                )}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
         </div>
       </section>
 
