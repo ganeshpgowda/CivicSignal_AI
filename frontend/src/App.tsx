@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { AppShell } from './components/layout/AppShell'
 import { NewReportModal } from './components/reports/NewReportModal'
 import { ReportDetailModal } from './components/reports/ReportDetailModal'
+import { DemoTourOverlay } from './components/ui/DemoTourOverlay'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { GlassShatterFX } from './components/ui/GlassShatterFX'
 import { AuthProvider } from './context/AuthContext'
@@ -133,9 +134,10 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
 
-            {/* Global Interactive Modals & Effects */}
+            {/* Global Interactive Modals, Demo Tour & Effects */}
             <ReportDetailModal />
             <NewReportModal />
+            <DemoTourOverlay />
             <GlassShatterFX />
           </BrowserRouter>
             </ReportsProvider>
