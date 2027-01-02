@@ -6,21 +6,14 @@ import {
   Layers,
   MapPin,
   ShieldCheck,
-  Sparkles,
   Users,
 } from 'lucide-react'
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PublicNav } from '../components/layout/PublicNav'
 import { Button } from '../components/ui/Button'
-import {
-  HarmonicWaveCanvas,
-  type WaveMotion,
-  type WaveTone,
-} from '../components/ui/HarmonicWaveCanvas'
+import { HarmonicWaveCanvas } from '../components/ui/HarmonicWaveCanvas'
 import { useReports } from '../context/ReportsContext'
 import { useTheme } from '../context/ThemeContext'
-import { cn } from '../utils/cn'
 
 const CAPABILITIES = [
   {
@@ -49,30 +42,14 @@ const CAPABILITIES = [
   },
 ]
 
-const ENGINE_STEPS = [
-  { step: '01', title: 'Ingest Report', detail: 'Photo, voice/text, category & GPS validated.' },
-  { step: '02', title: 'Deduplicate', detail: 'ImageHash, TF-IDF cosine & Haversine match.' },
-  { step: '03', title: 'Cluster Hotspots', detail: 'DBSCAN groups repeated corridor incidents.' },
-  { step: '04', title: 'Score Explainably', detail: '0–100 priority with full factor breakdown.' },
-  { step: '05', title: 'Human Review', detail: 'Admins verify, override, and close with proof.' },
-]
-
 export function LandingPage() {
   const { reports, clusters } = useReports()
-  const { theme, setTheme } = useTheme()
-  const [waveToneOverride, setWaveToneOverride] = useState<WaveTone | null>(null)
-  const [waveMotion, setWaveMotion] = useState<WaveMotion>('calm')
-  const waveTone: WaveTone = waveToneOverride ?? (theme === 'dark' ? 'dark' : 'light')
+  const { theme } = useTheme()
+  const waveTone = theme === 'dark' ? 'dark' : 'light'
 
   const resolvedCount = reports.filter((r) => r.status === 'resolved').length
   const criticalCount = reports.filter((r) => r.assessment.level === 'critical').length
   const topReports = [...reports].sort((a, b) => b.assessment.score - a.assessment.score).slice(0, 3)
-
-  const handleToneSelect = (next: WaveTone) => {
-    setWaveToneOverride(next)
-    if (next === 'dark') setTheme('dark')
-    else if (next === 'light') setTheme('light')
-  }
 
   return (
     <div className="bg-subtle-grid relative min-h-screen overflow-x-clip text-slate-900">
@@ -95,18 +72,13 @@ export function LandingPage() {
       <section className="relative overflow-hidden">
         {/* Live 60fps Harmonic Ribbon Canvas */}
         <div className="pointer-events-none absolute inset-0 -z-0 opacity-90">
-          <HarmonicWaveCanvas tone={waveTone} motion={waveMotion} filaments={44} />
+          <HarmonicWaveCanvas tone={waveTone} motion="calm" filaments={44} />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="liquid-glass-tint inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold text-indigo-700">
-              <Sparkles className="h-3.5 w-3.5" />
-              OpenVerse &apos;26 · Urban Infrastructure Intelligence
-            </span>
-
-            <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               Turn scattered civic reports into{' '}
               <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
                 actionable city intelligence
@@ -227,47 +199,6 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-
-        {/* Architectural Harmonic Telemetry & Control Bar */}
-        <div className="relative z-10 mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-slate-500 uppercase">
-            44 Harmonic Filaments &nbsp;&middot;&nbsp; Twist: Sculpted &nbsp;&middot;&nbsp; BLR &middot; 12.97&deg; N
-          </p>
-
-          <div className="liquid-glass inline-flex flex-wrap items-center gap-1 rounded-full p-1 text-[11px] font-medium">
-            {(['light', 'dark', 'slate'] as WaveTone[]).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => handleToneSelect(t)}
-                className={cn(
-                  'cursor-pointer rounded-full px-3 py-1 capitalize transition-colors',
-                  waveTone === t
-                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
-                    : 'text-slate-600 hover:text-slate-900'
-                )}
-              >
-                {t}
-              </button>
-            ))}
-            <span className="mx-1 h-4 w-px bg-slate-300/60" />
-            {(['calm', 'dynamic', 'pause'] as WaveMotion[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setWaveMotion(m)}
-                className={cn(
-                  'cursor-pointer rounded-full px-3 py-1 capitalize transition-colors',
-                  waveMotion === m
-                    ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
-                    : 'text-slate-600 hover:text-slate-900'
-                )}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-        </div>
         </div>
       </section>
 
@@ -305,60 +236,17 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Intelligence Engine Workflow */}
-      <section id="intelligence" className="py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="liquid-glass-strong rounded-[2rem] p-6 sm:p-10">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold tracking-wider text-violet-600 uppercase">
-                  Core Differentiator
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-                  The Infrastructure Intelligence Engine
-                </h2>
-                <p className="mt-2 text-sm text-slate-600">
-                  Transparent scoring, duplicate awareness, and geographic clustering with mandatory
-                  human-in-the-loop governance.
-                </p>
-              </div>
-              <Link to="/guide">
-                <Button variant="secondary" size="sm">
-                  Read User Guide
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Button>
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-5">
-              {ENGINE_STEPS.map((item) => (
-                <div key={item.step} className="liquid-glass-subtle rounded-2xl p-4">
-                  <span className="font-display text-[11px] font-bold tracking-wider text-indigo-600">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-1.5 text-sm font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <footer className="px-4 pt-4 pb-8 sm:px-6 lg:px-8">
-        <div className="liquid-glass-subtle mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 rounded-full px-6 py-4 text-xs text-slate-600 sm:flex-row">
-          <p className="font-medium">CivicSignal AI · Built for OpenVerse &apos;26</p>
-          <div className="flex items-center gap-5">
-            <Link to="/login?role=citizen" className="hover:text-indigo-600">
-              Citizen Login
-            </Link>
-            <Link to="/login?role=admin" className="hover:text-indigo-600">
-              Admin Login
-            </Link>
-            <Link to="/guide" className="hover:text-indigo-600">
-              Guide
-            </Link>
-          </div>
+        <div className="liquid-glass-subtle mx-auto flex max-w-7xl items-center justify-center gap-5 rounded-full px-6 py-4 text-xs text-slate-600 sm:justify-end">
+          <Link to="/login?role=citizen" className="hover:text-indigo-600">
+            Citizen Login
+          </Link>
+          <Link to="/login?role=admin" className="hover:text-indigo-600">
+            Admin Login
+          </Link>
+          <Link to="/guide" className="hover:text-indigo-600">
+            Guide
+          </Link>
         </div>
       </footer>
     </div>
