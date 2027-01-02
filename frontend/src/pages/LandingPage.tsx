@@ -237,16 +237,23 @@ export function LandingPage() {
       </section>
 
       <footer className="px-4 pt-4 pb-8 sm:px-6 lg:px-8">
-        <div className="liquid-glass-subtle mx-auto flex max-w-7xl items-center justify-center gap-5 rounded-full px-6 py-4 text-xs text-slate-600 sm:justify-end">
-          <Link to="/login?role=citizen" className="hover:text-indigo-600">
-            Citizen Login
-          </Link>
-          <Link to="/login?role=admin" className="hover:text-indigo-600">
-            Admin Login
-          </Link>
-          <Link to="/guide" className="hover:text-indigo-600">
-            Guide
-          </Link>
+        <div className="liquid-glass-subtle mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 rounded-full px-6 py-4 text-xs text-slate-600 sm:flex-row">
+          <p className="font-medium text-slate-700">
+            <span className="font-semibold text-slate-900">CivicSignal AI</span>
+            <span className="mx-2 text-slate-400">&middot;</span>
+            Team CivicNexus &middot; Malnad College of Engineering, Hassan
+          </p>
+          <div className="flex items-center gap-5">
+            <Link to="/login?role=citizen" className="hover:text-indigo-600">
+              Citizen Login
+            </Link>
+            <Link to="/login?role=admin" className="hover:text-indigo-600">
+              Admin Login
+            </Link>
+            <Link to="/guide" className="hover:text-indigo-600">
+              Guide
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
